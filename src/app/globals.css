@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f6f7f9;
+  --foreground: #1e2a32;
+  --sage: #6aa99e;
+  --sage-deep: #4e857c;
+  --sky: #7aa5d2;
+  --amber: #e0a458;
+  --coral: #e07856;
+  --card: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-sage: var(--sage);
+  --color-sage-deep: var(--sage-deep);
+  --color-sky: var(--sky);
+  --color-amber: var(--amber);
+  --color-coral: var(--coral);
+  --color-card: var(--card);
+  --font-sans: var(--font-geist-sans), -apple-system, "SF Pro Text", Inter,
+    system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #10181d;
+    --foreground: #e8eef0;
+    --card: #182229;
+  }
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overscroll-behavior-y: none;
+}
+
+/* Zona segura iPhone (notch) */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
