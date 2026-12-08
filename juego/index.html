@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Quién es más probable?</title>
+<meta name="claude:search" content="Juego de fiesta en español de «¿Quién es más probable que…?». Se escriben los nombres de los jugadores, sale una pregunta al azar y cada uno vota por turnos en el mismo móvil, de forma anónima, metiendo su papeleta en una urna. Al final se ven los recuentos sin saber quién votó a quién. Party game, who's most likely to, pass the phone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: party game, loud and friendly
+   IDEA a ballot box at a party: secret paper slips dropped into an urn
+   PICTURE the big question card with the urn below; slips fall in when someone votes
+   COLOUR sunflower ground, ink navy, hot pink accent, teal support, white cards
+   TYPE Lilita One display + Nunito text
+   LAYOUT one centred column, phone first: title, card, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#17172b);--ink:light-dark(#1b1b2f,#f4f1ff);--card:light-dark(#fff,#24243f);--pink:#ff3e7f;--teal:#0a9d9d;--soft:light-dark(#fff3c4,#2e2e4d);--mute:light-dark(#5a5670,#b9b5d4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+main{max-width:560px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left)) 40px}
+h1,h2,.q{font-family:"Lilita One",Impact,sans-serif;font-weight:400;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,8vw,44px);text-wrap:balance}
+h2{font-size:28px;text-wrap:balance}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.pill{flex:none;background:var(--ink);color:var(--bg);border-radius:99px;padding:4px 12px;font-weight:800;font-size:14px;white-space:nowrap}
+.card{background:var(--card);border-radius:24px;padding:22px;box-shadow:0 6px 0 color-mix(in srgb,var(--ink) 85%,transparent);border:3px solid var(--ink);margin-bottom:18px}
+.lead{font-weight:800;color:var(--pink);font-size:15px;margin:0 0 6px}
+.q{font-size:clamp(28px,7vw,40px);text-wrap:balance}
+.sub{color:var(--mute);margin:8px 0 0}
+button{font:800 17px Nunito,sans-serif;min-height:48px;border-radius:16px;border:3px solid var(--ink);cursor:pointer;padding:10px 18px;background:var(--card);color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+button:active{transform:translateY(2px)}
+.go{background:var(--pink);color:#fff;width:100%;font-size:20px;box-shadow:0 4px 0 var(--ink)}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.ghost{background:transparent;border-color:transparent;text-decoration:underline;min-height:44px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input{font:600 17px Nunito,sans-serif;min-height:48px;border-radius:14px;border:3px solid var(--ink);padding:8px 14px;background:var(--card);color:var(--ink);flex:1}
+ul{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:center;gap:6px;background:var(--soft);border-radius:99px;padding:4px 4px 4px 14px;font-weight:800}
+.chip button{min-height:34px;width:34px;padding:0;border-radius:99px;border-width:2px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
+.grid button{min-height:64px;font-size:19px;overflow-wrap:anywhere}
+.grid button[aria-pressed=true]{background:var(--teal);color:#fff}
+.urn{display:block;width:180px;height:150px;margin:6px auto 0}
+.slip{animation:drop .7s ease-in forwards}
+@keyframes drop{from{transform:translateY(-70px) rotate(-12deg);opacity:1}80%{opacity:1}to{transform:translateY(34px) rotate(4deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.slip{animation:none;opacity:0}}
+.big{font-family:"Lilita One",sans-serif;font-size:clamp(40px,12vw,64px);line-height:1;color:var(--pink);overflow-wrap:anywhere}
+.bars{display:grid;gap:10px;margin-top:16px}
+.bar{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) 2.2em;align-items:center;gap:10px;font-weight:800}
+.bar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{height:26px;background:var(--soft);border-radius:99px;overflow:hidden}
+.fill{height:100%;background:var(--teal);border-radius:99px;transition:width .6s}
+.win .fill{background:var(--pink)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--mute);text-align:center;margin:10px 0 0}
+.stack{display:grid;gap:10px}
+label{font-weight:800;display:block;margin-bottom:6px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.shield{text-align:center;padding:34px 22px}
+.shield .big{color:var(--ink);margin:10px 0 18px}
+</style>
+</head>
+<body>
+<main id="app"><h1>¿Quién es más probable que…?</h1></main>
+<script>
+{
+const QS=["llegue tarde a su propia boda","se haga famoso por accidente","se pierda en su propia ciudad","gane la lotería y la pierda en un mes","se ría en un momento serio","se coma la comida de otro de la nevera","se duerma en el cine","mande un mensaje al chat equivocado","adopte cinco gatos","se olvide de un cumpleaños importante","acabe viviendo en otro país","llore viendo una película de dibujos","se apunte al gimnasio y no vaya nunca","cuente un secreto sin querer","se quede atrapado en un ascensor","sobreviva a un apocalipsis zombi","se haga millonario","termine en un reality show","pierda el móvil esta noche","empiece a bailar sin música","se case con alguien que conoció en vacaciones","diga «este es el último» y pida otra","se quede dormido en una fiesta","cante en el karaoke sin que se lo pidan","conteste un examen sin estudiar y apruebe","se tropiece en público","stalkee a su ex","se ponga a hablar con desconocidos en el metro","olvide dónde ha aparcado","sea el primero en irse de la fiesta","sea el último en irse de la fiesta","se tatúe algo de lo que se arrepienta","escriba un libro","se haga vegano por una semana","gaste todo el sueldo en un día","diga una mentira para librarse de un plan","se enamore en la primera cita","acabe siendo presidente del Gobierno","se quede en pijama todo el fin de semana","tenga un historial de búsqueda más raro","haga una broma que salga fatal","se pelee con un camarero","tarde dos horas en elegir qué ver en Netflix","se apunte a cualquier plan a última hora","se queme cocinando pasta","ganase un concurso de talentos","se presente sin avisar en casa de alguien","se olvide de devolver lo que le prestan","acabe en la tele por algo ridículo","se haga influencer","llame a su madre por cualquier cosa","se ofenda por un meme","viaje solo a la otra punta del mundo","se haga un corte de pelo radical","hable dormido","tenga más fotos de comida en el móvil","se crea cualquier bulo de WhatsApp","conquiste a alguien con un baile","saque un tema incómodo en una cena familiar","deje un mensaje en visto durante días"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let S;
+const fresh=()=>{let names=["Ana","Luis","Marta","Pablo"];try{const n=JSON.parse(localStorage.getItem("qmp-names")||"null");if(Array.isArray(n)&&n.length)names=n}catch(e){}return{phase:"setup",names,rounds:10,deck:[],round:0,voter:0,votes:[],pick:null,tally:{}}};
+const save=()=>{try{localStorage.setItem("qmp-names",JSON.stringify(S.names))}catch(e){}};
+const app=$("#app");
+const urn=(drop)=>`<svg class="urn" viewBox="0 0 180 150" aria-hidden="true">
+<ellipse cx="90" cy="142" rx="70" ry="7" fill="var(--ink)" opacity=".18"/>
+${drop?'<g class="slip"><rect x="72" y="20" width="36" height="26" rx="3" fill="#fff" stroke="var(--ink)" stroke-width="3"/><path d="M80 30h20M80 37h12" stroke="var(--pink)" stroke-width="3" stroke-linecap="round"/></g>':''}
+<path d="M28 62h124l-10 76H38z" fill="var(--teal)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M120 62h32l-10 76h-22z" fill="var(--ink)" opacity=".18"/>
+<rect x="20" y="50" width="140" height="16" rx="5" fill="var(--pink)" stroke="var(--ink)" stroke-width="4"/>
+<rect x="64" y="54" width="52" height="7" rx="3" fill="var(--ink)"/>
+<path d="M62 92h56M62 106h40" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/></svg>`;
+const n=S=>S.names.length;
+const reader=()=>S.names[S.round%n(S)];
+const order=()=>{const r=S.round%n(S);return S.names.slice(r).concat(S.names.slice(0,r))};
+const header=()=>`<div class="top"><h2>¿Quién es más probable…?</h2><span class="pill">Ronda ${S.round+1}/${S.rounds}</span></div>`;
+const qcard=()=>`<div class="card"><p class="lead">Lo lee en voz alta: ${esc(reader())}</p><p class="q">¿Quién es más probable que ${esc(S.deck[S.round])}?</p></div>`;
+function render(){
+  const p=S.phase;
+  if(p==="setup"){
+    app.innerHTML=`<h1>¿Quién es más probable que…?</h1><p class="sub" style="margin-bottom:18px">Pasad el móvil: cada uno vota en secreto y al final solo se ven los recuentos.</p>
+    <div class="card"><label for="nm">Jugadores (${S.names.length})</label>
+    <form id="f" class="row"><input id="nm" maxlength="20" placeholder="Escribe un nombre" autocomplete="off"><button type="submit">Añadir</button></form>
+    <ul>${S.names.map((x,i)=>`<li class="chip">${esc(x)}<button data-del="${i}" aria-label="Quitar ${esc(x)}">✕</button></li>`).join("")}</ul>
+    ${S.names.length<3?'<p class="note">Hacen falta al menos 3 jugadores.</p>':''}</div>
+    <div class="card"><label>Número de preguntas</label><div class="seg">${[5,10,15,20].map(r=>`<button data-r="${r}" aria-pressed="${S.rounds===r}">${r}</button>`).join("")}</div></div>
+    <button class="go" id="start" ${S.names.length<3?"disabled":""}>Empezar a jugar</button>
+    <p class="note">Los nombres de ejemplo se pueden quitar con ✕.</p>`;
+    $("#f").onsubmit=e=>{e.preventDefault();const v=$("#nm").value.trim();if(!v)return;if(S.names.some(x=>x.toLowerCase()===v.toLowerCase())){$("#nm").value="";return}S.names.push(v);save();render();$("#nm").focus()};
+    app.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{S.names.splice(+b.dataset.del,1);save();render()});
+    app.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{S.rounds=+b.dataset.r;render()});
+    $("#start").onclick=()=>{S.deck=shuffle(QS);S.rounds=Math.min(S.rounds,S.deck.length);S.round=0;S.tally={};S.names.forEach(x=>S.tally[x]=0);startRound()};
+    return;
+  }
+  if(p==="pass"){
+    const who=order()[S.voter];
+    app.innerHTML=header()+qcard()+`<div class="card shield"><p class="lead">Turno ${S.voter+1} de ${n(S)} · vota en secreto</p><p>Pásale el móvil a</p><div class="big">${esc(who)}</div>
+    <button class="go" id="ok">Soy ${esc(who)}, voy a votar</button></div>${urn(S.justVoted)}<p class="note">${S.votes.length} papeleta${S.votes.length===1?"":"s"} en la urna</p>`;
+    S.justVoted=false;
+    $("#ok").onclick=()=>{S.phase="vote";S.pick=null;render()};
+    return;
+  }
+  if(p==="vote"){
+    const who=order()[S.voter];
+    app.innerHTML=header()+qcard()+`<div class="card"><p class="lead">${esc(who)}, elige a alguien</p><p class="sub" style="margin:0">Nadie sabrá lo que has votado.</p>
+    <div class="grid">${S.names.map((x,i)=>`<button data-v="${i}" aria-pressed="${S.pick===i}">${esc(x)}</button>`).join("")}</div></div>
+    <button class="go" id="cast" ${S.pick===null?"disabled":""}>Meter papeleta en la urna</button>`;
+    app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{S.pick=+b.dataset.v;render()});
+    $("#cast").onclick=()=>{S.votes.push(S.names[S.pick]);S.pick=null;S.voter++;S.justVoted=true;S.phase=S.voter>=n(S)?"ready":"pass";render()};
+    return;
+  }
+  if(p==="ready"){
+    app.innerHTML=header()+qcard()+`<div class="card shield"><p class="lead">Ya ha votado todo el mundo</p><div class="big" style="font-size:clamp(32px,9vw,48px)">¡Urna llena!</div>
+    <button class="go" id="rev">Ver resultados</button></div>${urn(S.justVoted)}`;
+    S.justVoted=false;
+    $("#rev").onclick=()=>{const c={};S.votes.forEach(v=>c[v]=(c[v]||0)+1);S.result=c;const m=Math.max(...Object.values(c));Object.keys(c).forEach(k=>{if(c[k]===m)S.tally[k]=(S.tally[k]||0)+1});S.phase="result";render()};
+    return;
+  }
+  if(p==="result"){
+    const c=S.result,rows=S.names.map(x=>[x,c[x]||0]).sort((a,b)=>b[1]-a[1]),m=rows[0][1],w=rows.filter(r=>r[1]===m).map(r=>r[0]);
+    const last=S.round+1>=S.rounds;
+    app.innerHTML=header()+`<div class="card"><p class="lead">¿Quién es más probable que ${esc(S.deck[S.round])}?</p>
+    <div class="big">${w.map(esc).join(" y ")}</div><p class="sub">${w.length>1?"Empate":"Lo tiene clarísimo el grupo"} · ${m} de ${S.votes.length} votos</p>
+    <div class="bars">${rows.map(([x,v])=>`<div class="bar${v===m?" win":""}"><span>${esc(x)}</span><div class="track"><div class="fill" style="width:${S.votes.length?v/S.votes.length*100:0}%"></div></div><b>${v}</b></div>`).join("")}</div>
+    <p class="note">Votos anónimos: solo se muestran los recuentos.</p></div>
+    <button class="go" id="next">${last?"Ver resumen final":"Siguiente pregunta"}</button>`;
+    $("#next").onclick=()=>{if(last){S.phase="end";render()}else{S.round++;startRound()}};
+    return;
+  }
+  if(p==="end"){
+    const rows=S.names.map(x=>[x,S.tally[x]||0]).sort((a,b)=>b[1]-a[1]),m=Math.max(1,rows[0][1]);
+    app.innerHTML=`<h1>Fin de la partida</h1><div class="card" style="margin-top:16px"><p class="lead">Más veces elegido</p><div class="big">${rows.filter(r=>r[1]===rows[0][1]).map(r=>esc(r[0])).join(" y ")}</div>
+    <p class="sub">Preguntas ganadas (los empates cuentan para todos)</p>
+    <div class="bars">${rows.map(([x,v])=>`<div class="bar${v===rows[0][1]?" win":""}"><span>${esc(x)}</span><div class="track"><div class="fill" style="width:${v/m*100}%"></div></div><b>${v}</b></div>`).join("")}</div></div>
+    <div class="stack"><button class="go" id="again">Otra partida con los mismos</button><button id="edit">Cambiar jugadores</button></div>`;
+    $("#again").onclick=()=>{S.deck=shuffle(QS);S.round=0;S.tally={};S.names.forEach(x=>S.tally[x]=0);startRound()};
+    $("#edit").onclick=()=>{S.phase="setup";render()};
+  }
+}
+function startRound(){S.voter=0;S.votes=[];S.pick=null;S.result=null;S.phase="pass";render();window.scrollTo(0,0)}
+const start=d=>{S=d&&d.phase?d:fresh();render()};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
