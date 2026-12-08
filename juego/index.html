@@ -68,12 +68,15 @@ label{font-weight:800;display:block;margin-bottom:6px}
 <main id="app"><h1>¿Quién es más probable que…?</h1></main>
 <script>
 {
-const QS=["llegue tarde a su propia boda","se haga famoso por accidente","se pierda en su propia ciudad","gane la lotería y la pierda en un mes","se ría en un momento serio","se coma la comida de otro de la nevera","se duerma en el cine","mande un mensaje al chat equivocado","adopte cinco gatos","se olvide de un cumpleaños importante","acabe viviendo en otro país","llore viendo una película de dibujos","se apunte al gimnasio y no vaya nunca","cuente un secreto sin querer","se quede atrapado en un ascensor","sobreviva a un apocalipsis zombi","se haga millonario","termine en un reality show","pierda el móvil esta noche","empiece a bailar sin música","se case con alguien que conoció en vacaciones","diga «este es el último» y pida otra","se quede dormido en una fiesta","cante en el karaoke sin que se lo pidan","conteste un examen sin estudiar y apruebe","se tropiece en público","stalkee a su ex","se ponga a hablar con desconocidos en el metro","olvide dónde ha aparcado","sea el primero en irse de la fiesta","sea el último en irse de la fiesta","se tatúe algo de lo que se arrepienta","escriba un libro","se haga vegano por una semana","gaste todo el sueldo en un día","diga una mentira para librarse de un plan","se enamore en la primera cita","acabe siendo presidente del Gobierno","se quede en pijama todo el fin de semana","tenga un historial de búsqueda más raro","haga una broma que salga fatal","se pelee con un camarero","tarde dos horas en elegir qué ver en Netflix","se apunte a cualquier plan a última hora","se queme cocinando pasta","ganase un concurso de talentos","se presente sin avisar en casa de alguien","se olvide de devolver lo que le prestan","acabe en la tele por algo ridículo","se haga influencer","llame a su madre por cualquier cosa","se ofenda por un meme","viaje solo a la otra punta del mundo","se haga un corte de pelo radical","hable dormido","tenga más fotos de comida en el móvil","se crea cualquier bulo de WhatsApp","conquiste a alguien con un baile","saque un tema incómodo en una cena familiar","deje un mensaje en visto durante días"];
+const PACKS={suave:{t:"Suaves",q:["llegue tarde a su propia boda","se haga famoso por accidente","se pierda en su propia ciudad","gane la lotería y la pierda en un mes","se ría en un momento serio","se coma la comida de otro de la nevera","se duerma en el cine","mande un mensaje al chat equivocado","adopte cinco gatos","se olvide de un cumpleaños importante","acabe viviendo en otro país","llore viendo una película de dibujos","se apunte al gimnasio y no vaya nunca","cuente un secreto sin querer","se quede atrapado en un ascensor","sobreviva a un apocalipsis zombi","se haga millonario","termine en un reality show","pierda el móvil esta noche","empiece a bailar sin música","se case con alguien que conoció en vacaciones","diga «este es el último» y pida otra","se quede dormido en una fiesta","cante en el karaoke sin que se lo pidan","conteste un examen sin estudiar y apruebe","se tropiece en público","stalkee a su ex","se ponga a hablar con desconocidos en el metro","olvide dónde ha aparcado","sea el primero en irse de la fiesta","sea el último en irse de la fiesta","se tatúe algo de lo que se arrepienta","escriba un libro","se haga vegano por una semana","gaste todo el sueldo en un día","diga una mentira para librarse de un plan","se enamore en la primera cita","acabe siendo presidente del Gobierno","se quede en pijama todo el fin de semana","tenga un historial de búsqueda más raro","haga una broma que salga fatal","se pelee con un camarero","tarde dos horas en elegir qué ver en Netflix","se apunte a cualquier plan a última hora","se queme cocinando pasta","ganase un concurso de talentos","se presente sin avisar en casa de alguien","se olvide de devolver lo que le prestan","acabe en la tele por algo ridículo","se haga influencer","llame a su madre por cualquier cosa","se ofenda por un meme","viaje solo a la otra punta del mundo","se haga un corte de pelo radical","hable dormido","tenga más fotos de comida en el móvil","se crea cualquier bulo de WhatsApp","conquiste a alguien con un baile","saque un tema incómodo en una cena familiar","deje un mensaje en visto durante días"]},
+previa:{t:"Previa y fiesta",q:["acabe la noche sin zapatos", "pierda al grupo a la hora de salir de fiesta", "acabe llorando en el baño de la discoteca", "le pida una canción al DJ cinco veces", "se pase con el alcohol antes de salir de casa", "diga «hoy no bebo» y acabe el primero", "termine la noche comiendo un kebab a las 6 de la mañana", "acabe la noche ligando", "se líe con alguien del grupo", "escriba a su ex esta noche", "pierda las llaves de casa", "se quede dormido en el Uber de vuelta", "se cuele en una zona VIP", "acabe con el móvil sin batería y sin saber volver", "haga amigos en la cola del baño", "se pelee con el portero", "beba de la copa de otro sin preguntar", "sea el que organiza el after", "no se acuerde de nada mañana", "suba una historia de la que se arrepienta", "se ponga a bailar encima de una mesa", "invite a una ronda de chupitos a desconocidos", "acabe en otra discoteca sin avisar a nadie", "le pida el número a alguien en la barra", "diga «me voy a casa» y siga hasta el amanecer"]},
+hot:{t:"Calientes (+18)",q:["se líe con dos personas en la misma noche", "tenga un lío de una noche este finde", "haya enviado un nude", "tenga una app de ligar instalada ahora mismo", "haya liado con alguien del trabajo o de clase", "vuelva a liarse con su ex", "tenga una cita con alguien que conoció esa misma noche", "haya tenido un rollo con alguien de este grupo", "haya mentido sobre con cuánta gente ha estado", "sea el más atrevido en la cama", "haga un striptease si se lo piden", "haya ligado con el amigo o la amiga de su pareja", "tenga un crush secreto en alguien de aquí", "haya besado a un desconocido para ganar una apuesta", "acabe durmiendo en casa ajena esta noche", "haya hecho sexting con alguien que no conocía en persona", "tenga la lista de ligues más larga", "se lance primero a besar", "haya tenido una cita a ciegas desastrosa", "se enamore de alguien que ha conocido de fiesta"]}};
+const pool=()=>S.packs.flatMap(k=>PACKS[k].q);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let S;
-const fresh=()=>{let names=["Ana","Luis","Marta","Pablo"];try{const n=JSON.parse(localStorage.getItem("qmp-names")||"null");if(Array.isArray(n)&&n.length)names=n}catch(e){}return{phase:"setup",names,rounds:10,deck:[],round:0,voter:0,votes:[],pick:null,tally:{}}};
+const fresh=()=>{let names=["Ana","Luis","Marta","Pablo"];try{const n=JSON.parse(localStorage.getItem("qmp-names")||"null");if(Array.isArray(n)&&n.length)names=n}catch(e){}return{phase:"setup",packs:["suave","previa","hot"],names,rounds:10,deck:[],round:0,voter:0,votes:[],pick:null,tally:{}}};
 const save=()=>{try{localStorage.setItem("qmp-names",JSON.stringify(S.names))}catch(e){}};
 const app=$("#app");
 const urn=(drop)=>`<svg class="urn" viewBox="0 0 180 150" aria-hidden="true">
@@ -92,18 +95,20 @@ const qcard=()=>`<div class="card"><p class="lead">Lo lee en voz alta: ${esc(rea
 function render(){
   const p=S.phase;
   if(p==="setup"){
-    app.innerHTML=`<h1>¿Quién es más probable que…?</h1><p class="sub" style="margin-bottom:18px">Pasad el móvil: cada uno vota en secreto y al final solo se ven los recuentos.</p>
+    app.innerHTML=`<h1>¿Quién es más probable que…?</h1><p class="sub" style="margin-bottom:18px">Pasad el móvil: cada uno vota en secreto y al final solo se ven los recuentos. Incluye preguntas para la previa y calientes (+18).</p>
     <div class="card"><label for="nm">Jugadores (${S.names.length})</label>
     <form id="f" class="row"><input id="nm" maxlength="20" placeholder="Escribe un nombre" autocomplete="off"><button type="submit">Añadir</button></form>
     <ul>${S.names.map((x,i)=>`<li class="chip">${esc(x)}<button data-del="${i}" aria-label="Quitar ${esc(x)}">✕</button></li>`).join("")}</ul>
     ${S.names.length<3?'<p class="note">Hacen falta al menos 3 jugadores.</p>':''}</div>
     <div class="card"><label>Número de preguntas</label><div class="seg">${[5,10,15,20].map(r=>`<button data-r="${r}" aria-pressed="${S.rounds===r}">${r}</button>`).join("")}</div></div>
-    <button class="go" id="start" ${S.names.length<3?"disabled":""}>Empezar a jugar</button>
+    <div class="card"><label>Tipos de preguntas</label><div class="seg">${Object.entries(PACKS).map(([k,v])=>`<button data-pk="${k}" aria-pressed="${S.packs.includes(k)}">${v.t}</button>`).join("")}</div><p class="note" style="text-align:left">${pool().length} preguntas disponibles</p></div>
+    <button class="go" id="start" ${S.names.length<3||!S.packs.length?"disabled":""}>Empezar a jugar</button>
     <p class="note">Los nombres de ejemplo se pueden quitar con ✕.</p>`;
     $("#f").onsubmit=e=>{e.preventDefault();const v=$("#nm").value.trim();if(!v)return;if(S.names.some(x=>x.toLowerCase()===v.toLowerCase())){$("#nm").value="";return}S.names.push(v);save();render();$("#nm").focus()};
     app.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{S.names.splice(+b.dataset.del,1);save();render()});
     app.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{S.rounds=+b.dataset.r;render()});
-    $("#start").onclick=()=>{S.deck=shuffle(QS);S.rounds=Math.min(S.rounds,S.deck.length);S.round=0;S.tally={};S.names.forEach(x=>S.tally[x]=0);startRound()};
+    app.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>{const k=b.dataset.pk;S.packs=S.packs.includes(k)?S.packs.filter(x=>x!==k):S.packs.concat(k);render()});
+    $("#start").onclick=()=>{S.deck=shuffle(pool());S.rounds=Math.min(S.rounds,S.deck.length);S.round=0;S.tally={};S.names.forEach(x=>S.tally[x]=0);startRound()};
     return;
   }
   if(p==="pass"){
@@ -147,12 +152,12 @@ function render(){
     <p class="sub">Preguntas ganadas (los empates cuentan para todos)</p>
     <div class="bars">${rows.map(([x,v])=>`<div class="bar${v===rows[0][1]?" win":""}"><span>${esc(x)}</span><div class="track"><div class="fill" style="width:${v/m*100}%"></div></div><b>${v}</b></div>`).join("")}</div></div>
     <div class="stack"><button class="go" id="again">Otra partida con los mismos</button><button id="edit">Cambiar jugadores</button></div>`;
-    $("#again").onclick=()=>{S.deck=shuffle(QS);S.round=0;S.tally={};S.names.forEach(x=>S.tally[x]=0);startRound()};
+    $("#again").onclick=()=>{S.deck=shuffle(pool());S.rounds=Math.min(S.rounds,S.deck.length);S.round=0;S.tally={};S.names.forEach(x=>S.tally[x]=0);startRound()};
     $("#edit").onclick=()=>{S.phase="setup";render()};
   }
 }
 function startRound(){S.voter=0;S.votes=[];S.pick=null;S.result=null;S.phase="pass";render();window.scrollTo(0,0)}
-const start=d=>{S=d&&d.phase?d:fresh();render()};
+const start=d=>{S=d&&d.phase?d:fresh();if(!S.packs)S.packs=["suave","previa","hot"];render()};
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
